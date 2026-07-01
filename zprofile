@@ -39,6 +39,7 @@ new_dirs=(
 	"$HOME/opt/flutter/bin"
 	"$HOME/opt/go/bin"
 	"$HOME/opt/helix"
+	"$HOME/opt/logcli"
 	"$HOME/opt/node/bin"
 	"$HOME/opt/nvim/bin"
 	"$HOME/opt/omnisharp"
