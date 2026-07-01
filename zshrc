@@ -4,7 +4,7 @@ autoload -Uz compinit && compinit
 autoload -Uz vcs_info
 
 
-if [ -x "$(which uv)" ]; then
+if command -v uv > /dev/null; then
 	eval "$(uv generate-shell-completion zsh)"
 fi
 
@@ -35,11 +35,6 @@ zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:*' actionformats '%F{blue}%b%F{white}:%f%F{yellow}%a%f'
 zstyle ':vcs_info:*' formats '%F{blue}%r%f:%F{blue}%b%f'
 
-
-
-autoload -Uz compinit
-compinit
-# End of lines added by compinstall
 
 # bindkeys
 bindkey -e
@@ -113,8 +108,8 @@ precmd() {
 }
 
 function mktouch() {
-	mkdir "$(dirname ${1})";
-	touch ${1};
+	mkdir -p "$(dirname "${1}")";
+	touch "${1}";
 }
 
 function tailog() {

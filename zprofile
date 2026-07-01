@@ -1,6 +1,6 @@
 # vim: ft=zsh
 
-if [ -x "$(which luarocks)" ]; then
+if command -v luarocks > /dev/null; then
 	echo "• luarocks"
 	eval "$(luarocks path)"
 fi

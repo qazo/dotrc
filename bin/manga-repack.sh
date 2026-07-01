@@ -91,7 +91,7 @@ find_archive | while read -r -d '' archive; do
 			unrar x "${archive}" "${temp_dir}/" 1>/dev/null
 			;;
 		*) # add others when needed
-			cprint -red "archive '${arvhive}' not supported. Skipping" >&2
+			cprint -red "archive '${archive}' not supported. Skipping" >&2
 			continue
 			;;
 	esac
