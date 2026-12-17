@@ -46,13 +46,13 @@ function pushnd() {
 
 function ffconvert() {
 	for file in "$@"; do
-		outfile="ffconvert-out.${file}"
+		outfile="$(dirname "${file}")/ffconvert-out.$(basename "${file}")"
 		ffmpeg -i "${file}" \
 		   -hide_banner \
 		   -codec:video libx264 \
 		   -codec:audio copy \
 		   -crf ${ff_crf:-27} \
 		   -filter:v "scale=-2:${ff_height:-480}" \
-		   ${outfile}
+		   "${outfile}"
 	done
 }

@@ -2,6 +2,9 @@
 
 set -e
 
+# Link to files in this repo, wherever the script is run from.
+repo=$(cd "$(dirname "$0")" && pwd)
+
 install_home_files() {
 	for file in zshrc zprofile tmux.conf; do
 		destfile="${HOME}/.${file}"
@@ -11,7 +14,7 @@ install_home_files() {
 			rm "${destfile}"
 		fi
 		echo "creating symlink for '${destfile}'"
-		ln -s "${PWD}/$file" "${destfile}"
+		ln -s "${repo}/${file}" "${destfile}"
 	done
 }
 
@@ -19,8 +22,8 @@ install_bin_files() {
 	destdir="${HOME}/bin"
 	mkdir -p "${destdir}"
 
-	for file in "${PWD}/bin/"*; do
-		destfile="${HOME}/bin/$(basename $file)"
+	for file in "${repo}/bin/"*; do
+		destfile="${HOME}/bin/$(basename "${file}")"
 			if [ -f "${destfile}" ] || [ -L "${destfile}" ];  then
 				echo "${destfile} already exists. removing."
 				rm "${destfile}";
@@ -30,7 +33,8 @@ install_bin_files() {
 }
 
 install_config_dirs() {
-	cp --recursive --no-target-directory {,"${HOME}"/.}config
+	mkdir -p "${HOME}/.config"
+	cp -R "${repo}/config/." "${HOME}/.config/"
 }
 
 install_home_files;
